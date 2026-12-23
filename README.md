@@ -4,8 +4,8 @@ ElfCacheLimit is a small background tool for AmigaOS 4.1 Final Edition Update 3.
 It prevents programs from failing to start with the error **"file is not
 executable"** after many different programs have been run in a short time.
 
-> **Beta.** Tested on AmigaOS 4.1 Final Edition Update 3 under QEMU only, not yet
-> on real hardware.
+> **Beta.** Tested on AmigaOS 4.1 Final Edition Update 3, on an AmigaOne X5000 and
+> under QEMU.
 
 ## The problem
 
@@ -13,7 +13,7 @@ When a program ends, AmigaOS keeps its code in memory for about five minutes, so
 that it starts faster if you run it again. This cache has no size limit, and it is
 not emptied when memory runs low.
 
-Program code needs executable memory. The system we tested had about 240 MB of
+Program code needs executable memory. The systems we tested had about 240 MB of
 it, however much other memory was free. If many different programs run within a few
 minutes, their code can fill it. Nothing new starts until the oldest entries
 expire.
@@ -33,10 +33,13 @@ ago as expired, and AmigaOS then frees them.
 
 In our test, 20 MB programs with different names were run one after another:
 
-| | Programs that ran |
-|---|---|
-| Without ElfCacheLimit | 11 of 20 |
-| With ElfCacheLimit | 40 of 40 |
+| Programs that ran | AmigaOne X5000 | QEMU |
+|---|---|---|
+| Without ElfCacheLimit | 8 of 20 | 11 of 20 |
+| With ElfCacheLimit | 40 of 40 | 40 of 40 |
+
+It also helps when memory is already full. On the X5000, a program that had just
+failed to start ran 4 seconds after ElfCacheLimit was started.
 
 ## Requirements
 

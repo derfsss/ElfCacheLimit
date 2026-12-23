@@ -76,7 +76,7 @@ ElfCacheLimit [LIMIT <MB>] [VERBOSE]
 
 | Option | Meaning |
 |---|---|
-| `LIMIT` | How much memory ended programs may keep, in MB, from 0 to 1024. The default is 32. With 0, nothing is kept. |
+| `LIMIT` | How much memory ended programs may keep, in MB, from 0 to 1024. The default is 32. With 0, nothing is kept, so programs that are started again and again take longer to start. |
 | `VERBOSE` | Print a line each time programs are expired. |
 
 For example, to keep up to 64 MB:
